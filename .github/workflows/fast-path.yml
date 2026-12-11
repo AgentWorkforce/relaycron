@@ -1,7 +1,6 @@
-# Fast path: check and package the relaycron npm packages on Blacksmith
-# runners, outside the shared GitHub-hosted queue. Anyone with write access
-# (people or agents) may start it; nothing runs until Khaliq approves the
-# fast-path environment.
+# Fast path: check and package the relaycron npm packages on GitHub-hosted
+# runners. Anyone with write access (people or agents) may start it; nothing
+# runs until Khaliq approves the fast-path environment.
 #
 # It builds the packages as publish.yml does and runs the root test suite,
 # then packs @relaycron/types, @relaycron/server and @relaycron/sdk at
@@ -34,7 +33,7 @@ env:
 jobs:
   check:
     environment: fast-path
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     outputs:
       sha: ${{ steps.sha.outputs.sha }}
     steps:
@@ -61,7 +60,7 @@ jobs:
 
   pack:
     needs: check
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
